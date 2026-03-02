@@ -1,32 +1,37 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="MauiApp1.MainPage">
+             x:Class="MauiApp4.MainPage">
 
-    <Grid>
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
 
-        <VerticalStackLayout VerticalOptions="Center" Spacing="10">
-
-            <Image Source="dotnet_bot.png" 
+            <Label Text="Skontaktuj sie z nami"
                    HorizontalOptions="Center"/>
 
-            <Label Text="Zaloguj się"
-                   HorizontalOptions="Center"/>
+            <Entry x:Name="NameEntry"
+                   Placeholder="Imie i nazwisko"/>
 
-            <Entry Placeholder="Email"
+            <Entry x:Name="EmailEntry"
+                   Placeholder="E-mail"
                    Keyboard="Email"/>
 
-            <Entry Placeholder="Haslo"
-                   IsPassword="True"/>
+            <Entry x:Name="TitleEntry"
+                   Placeholder="Temat wiadomosci"  
+                   IsSpellCheckEnabled="True"/>
 
-            <Button Text="Zaloguj"
-                    HorizontalOptions="Fill"/>
+            <Editor x:Name="ContentEditor"
+                    Placeholder="Tresc widomosci"
+                    HeightRequest="150"
+                    IsSpellCheckEnabled="True"/>
 
-            <Label Text="Nie masz konta? Zarejestruj się"
-                   HorizontalOptions="Center"/>
+            <Button x:Name="RegisterButton"
+                    Text="Wyslij"
+                    Clicked="OnRegisterButtonClicked"/>
 
         </VerticalStackLayout>
+    </ScrollView>
 
-    </Grid>
-    
 </ContentPage>
